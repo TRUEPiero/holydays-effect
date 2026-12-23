@@ -1,0 +1,154 @@
+body {
+  margin: 0;
+  padding: 20px;
+  width: 280px;
+  background: linear-gradient(145deg,#10263e,var(--accent, #124c51));
+  color: white;
+  font: 14px/1.45 system-ui;
+}
+
+h1 {
+  font: 24px Georgia;
+  margin: 0 0 18px;
+}
+
+h1 span {
+  color: #ffe1a0;
+  float: right;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ffffff30;
+  border-radius: 14px;
+  background: #ffffff10;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button + button {
+  margin-top: 8px;
+}
+
+button:hover {
+  background: #ffffff20;
+}
+
+button:focus-visible {
+  outline: 2px solid #ffe1a0;
+}
+
+button:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+strong {
+  margin-right: auto;
+}
+
+output {
+  font-size: 13px;
+}
+
+i {
+  width: 42px;
+  padding: 3px;
+  margin-left: 9px;
+  border-radius: 20px;
+  background: #617686;
+}
+
+i::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform .18s;
+}
+
+[aria-checked=true] i {
+  background: #ffe1a0;
+}
+
+[aria-checked=true] i::before {
+  transform: translateX(22px);
+  background: #153348;
+}
+
+p {
+  margin: 12px 2px 0;
+  font-size: 13px;
+  color: #c7e3e5;
+}
+
+body[data-theme=halloween] {
+  background: linear-gradient(145deg,#1d1333,#563058);
+}
+
+body[data-theme=valentine] {
+  background: linear-gradient(145deg,#421631,#892e52);
+}
+
+select {
+  appearance: none;
+  width: 100%;
+  margin: 5px 0 12px;
+  padding: 10px 38px 10px 14px;
+  border-radius: 10px;
+  font: inherit;
+  color: white;
+  background: #ffffff14;
+  border: 1px solid #ffffff44;
+  cursor: pointer;
+}
+
+.picker {
+  position: relative;
+}
+
+.picker::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 21px;
+  width: 7px;
+  height: 7px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+option {
+  background: #162c40;
+}
+
+section {
+  margin: 16px 2px 0;
+}
+
+section output {
+  float: right;
+  color: #ffe1a0;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type=range] {
+  display: block;
+  width: 100%;
+  margin: 7px 0 0;
+  accent-color: #ffe1a0;
+  cursor: pointer;
+}
+
+body:not([data-theme=winter]) #accumulate,
+body:not([data-theme=winter]) #tilt {
+  display: none;
+}

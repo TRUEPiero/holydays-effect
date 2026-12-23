@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Праздничные эффекты",
+  "version": "1.3.0",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "description": "7 тем для сайтов с настройками скорости, количества частиц и оформления углов.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "worker.js" },
+  "web_accessible_resources": [{
+    "resources": ["assets/corners.png", "assets/ice.png"],
+    "matches": ["http://*/*", "https://*/*"]
+  }],
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["settings.js", "sprites.js", "seasonal.js", "corners.js", "details.js", "effects.js", "content.js"]
+  }],
+  "action": {
+    "default_title": "Праздничные эффекты",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "24": "assets/icons/icon-24.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png"
+    }
+  }
+}

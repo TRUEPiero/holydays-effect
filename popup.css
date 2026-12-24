@@ -125,5 +125,8 @@ button + section, footer {
   padding-top: 7px;
 }
 
-footer { grid-template-columns: 84px 1fr; }
+footer {
+  grid-template-columns: 84px 1fr;
+  row-gap: 6px;
+}
 p { margin: 8px 0 0; }

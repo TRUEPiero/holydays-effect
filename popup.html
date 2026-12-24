@@ -44,6 +44,15 @@
     <input id="angle" type="range" min="-60" max="60" step="1" value="0" disabled>
   </section>
   <footer>
+    <label for="eventFrequency">События</label>
+    <div class="picker">
+      <select id="eventFrequency" title="Пауза между событиями для всех тем" disabled>
+        <option value="off">Выкл</option>
+        <option value="rare">Редко · 1,5–3 мин</option>
+        <option value="normal">Иногда · 45–90 с</option>
+        <option value="often">Часто · 15–30 с</option>
+      </select>
+    </div>
     <label for="animationMode">Анимация</label>
     <div class="picker">
       <select id="animationMode" title="Режим анимации для всех тем" disabled>

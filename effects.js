@@ -67,6 +67,7 @@ function createEffect(settings) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const sprites = seasonal ? createSeasonalSprites(theme) : createSprites(theme)
   const particles = []
+  let flyby = createFlyby(theme, settings.eventFrequency, sprites)
   let snowbank = settings.accumulate ? createSnowbank() : null
   const random = (min, max) => min + Math.random() * (max - min)
 
@@ -194,11 +195,17 @@ function createEffect(settings) {
   }
 
   function draw(now) {
-    const dt = Math.max(0, Math.min((now - last) / 1000, .05)) * settings.speed
+    const seconds = Math.max(0, (now - last) / 1000)
+    const dt = Math.min(seconds, .05) * settings.speed
     last = now
     time += dt
+    // При дробном масштабе размер холста округляется вверх до целых пикселей.
+    ctx.resetTransform()
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
     ctx.setTransform(scale, 0, 0, scale, 0, 0)
-    ctx.clearRect(0, 0, width, height)
+    if (flyby && particles.length && (settings.animationMode !== 'auto' || !motion.matches)) {
+      flyby(ctx, seconds, width, height)
+    }
 
     const wind = 8 * Math.sin(time * .37) + 4 * Math.sin(time * .83)
     for (const particle of particles) {
@@ -243,6 +250,9 @@ function createEffect(settings) {
   }
 
   function update(next) {
+    if (settings.eventFrequency !== next.eventFrequency) {
+      flyby = createFlyby(theme, next.eventFrequency, sprites)
+    }
     const resetSnow = settings.accumulate !== next.accumulate
     if (resetSnow) {
       snowbank = next.accumulate ? createSnowbank() : null

@@ -24,6 +24,7 @@ function getEffectSettings(saved) {
     theme,
     config,
     enabled: saved.enabled === true,
+    eventFrequency: ['off', 'normal', 'often'].includes(saved.eventFrequency) ? saved.eventFrequency : 'rare',
     animationMode: ['always', 'eco'].includes(saved.animationMode) ? saved.animationMode : 'auto',
     accumulate: theme === 'winter' && saved.snowAccumulation !== false,
     corners: saved[theme + 'Corners'] !== false,

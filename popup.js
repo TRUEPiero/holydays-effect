@@ -3,6 +3,7 @@ const corners = document.querySelector('#corners')
 const accumulate = document.querySelector('#accumulate')
 const selector = document.querySelector('#theme')
 const animationMode = document.querySelector('#animationMode')
+const eventFrequency = document.querySelector('#eventFrequency')
 for (const [id, theme] of Object.entries(holidayThemes())) {
   selector.add(new Option(theme.title, id))
 }
@@ -33,7 +34,7 @@ function showValues() {
 }
 
 function setDisabled(disabled) {
-  for (const control of [toggle, corners, accumulate, selector, animationMode, speed, angle, amount]) {
+  for (const control of [toggle, corners, accumulate, selector, animationMode, eventFrequency, speed, angle, amount]) {
     control.disabled = disabled
   }
 }
@@ -42,6 +43,7 @@ function render(settings) {
   const { theme, config, enabled } = settings
   selector.value = theme
   animationMode.value = settings.animationMode
+  eventFrequency.value = settings.eventFrequency
   document.body.dataset.theme = theme
   document.body.style.setProperty('--accent', config.color || '#124c51')
   document.querySelector('#icon').textContent = config.icon
@@ -96,6 +98,7 @@ accumulate.addEventListener('click', () => save('snowAccumulation', accumulate.g
 corners.addEventListener('click', () => save(selector.value + 'Corners', corners.getAttribute('aria-checked') !== 'true'))
 selector.addEventListener('change', () => save('theme', selector.value))
 animationMode.addEventListener('change', () => save('animationMode', animationMode.value))
+eventFrequency.addEventListener('change', () => save('eventFrequency', eventFrequency.value))
 
 function bindSlider(input, key) {
   input.addEventListener('input', () => {
@@ -109,6 +112,7 @@ bindSlider(amount, () => selector.value + 'Amount')
 bindSlider(angle, () => selector.value === 'rain' ? 'rainAngle' : 'snowAngle')
 
 chrome.storage.local.onChanged.addListener(changes => {
+  if (changes.eventFrequency) eventFrequency.value = changes.eventFrequency.newValue ?? 'rare'
   if (changes.animationMode) animationMode.value = changes.animationMode.newValue ?? 'auto'
   if (changes.theme || changes.enabled || changes.snowAccumulation || changes[selector.value + 'Corners']) loadSettings()
 })

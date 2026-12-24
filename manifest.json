@@ -18,7 +18,7 @@
   }],
   "content_scripts": [{
     "matches": ["http://*/*", "https://*/*"],
-    "js": ["settings.js", "sprites.js", "seasonal.js", "corners.js", "details.js", "effects.js", "content.js"]
+    "js": ["settings.js", "sprites.js", "seasonal.js", "corners.js", "details.js", "flybys.js", "effects.js", "content.js"]
   }],
   "action": {
     "default_title": "Праздничные эффекты",

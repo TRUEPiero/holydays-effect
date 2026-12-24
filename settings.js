@@ -24,10 +24,11 @@ function getEffectSettings(saved) {
     theme,
     config,
     enabled: saved.enabled === true,
+    animationMode: ['always', 'eco'].includes(saved.animationMode) ? saved.animationMode : 'auto',
     accumulate: theme === 'winter' && saved.snowAccumulation !== false,
     corners: saved[theme + 'Corners'] !== false,
     speed: readNumber(theme + 'Speed', 1, .25, 3),
-    angle: readNumber('snowAngle', 0, -60, 60),
+    angle: theme === 'rain' ? readNumber('rainAngle', -11, -60, 60) : readNumber('snowAngle', 0, -60, 60),
     amount: Math.round(readNumber(theme + 'Amount', config.initial ?? 0, 0, config.max))
   }
 }

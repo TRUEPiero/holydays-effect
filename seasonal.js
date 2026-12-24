@@ -18,7 +18,8 @@ function createSeasonalParticle(theme, index, width, height) {
   }
 }
 
-function drawSeasonal(ctx, theme, sprites, p, dt, wind, width, height) {
+function drawSeasonal(ctx, settings, sprites, p, dt, wind, width, height) {
+  const { theme } = settings
   const sway = Math.sin(p.phase)
   const depth = p.depth
   let size = 14 + depth * 22
@@ -39,7 +40,7 @@ function drawSeasonal(ctx, theme, sprites, p, dt, wind, width, height) {
       break
     case 'rain':
       size = 17 + 32 * depth
-      rotation = .19
+      rotation = -settings.angle * Math.PI / 180
       p.y += dt * (235 + 360 * depth)
       p.x -= dt * (235 + 360 * depth) * Math.tan(rotation)
       break
@@ -154,22 +155,4 @@ function drawStar(ctx, index) {
   ctx.fillRect(-40,-40,80,80)
   ctx.fillStyle = '#fffde9'
   ctx.fill(new Path2D('M0 -30 Q2 -2 23 0 Q2 2 0 30 Q-2 2 -23 0 Q-2 -2 0 -30'))
-}
-
-function drawBubble(ctx) {
-  const rim = ctx.createRadialGradient(-4,-6,9,0,0,34)
-  rim.addColorStop(0,'#befaff08')
-  rim.addColorStop(.75,'#51b7ff42')
-  rim.addColorStop(.92,'#93edf8be')
-  rim.addColorStop(1,'#4c9ad8')
-  ctx.fillStyle = rim
-  ctx.beginPath()
-  ctx.arc(0,0,34,0,Math.PI*2)
-  ctx.fill()
-  ctx.lineCap = 'round'
-  ctx.lineWidth = 5
-  ctx.strokeStyle = '#ffffffdf'
-  ctx.stroke(new Path2D('M-25 -9 Q-22 -21 -9 -25'))
-  ctx.strokeStyle = '#ffc9efaa'
-  ctx.stroke(new Path2D('M7 27 Q20 25 24 15'))
 }

@@ -8,17 +8,15 @@
   <script defer src="popup.js"></script>
 </head>
 <body>
-  <h1>Праздничный режим <span aria-hidden="true">❄</span></h1>
-  <label for="theme">Тема</label>
-  <div class="picker">
-    <select id="theme" disabled></select>
-  </div>
-
-  <button id="enabled" role="switch" aria-labelledby="effect" aria-checked="false" disabled>
-    <strong id="effect">Снег</strong>
+  <button id="enabled" role="switch" aria-label="Праздничные эффекты" aria-checked="false" disabled>
+    <strong>Эффекты</strong>
     <output>…</output>
     <i></i>
   </button>
+  <div class="picker">
+    <span id="icon" aria-hidden="true">❄</span>
+    <select id="theme" aria-label="Тема" disabled></select>
+  </div>
   <button id="corners" role="switch" aria-label="Оформление углов" aria-checked="false" disabled>
     <strong>Оформление углов</strong>
     <output>…</output>
@@ -41,10 +39,20 @@
     <input id="amount" type="range" min="0" disabled>
   </section>
   <section id="tilt">
-    <label for="angle">Наклон снега</label>
+    <label for="angle">Наклон</label>
     <output for="angle" id="angleValue"></output>
     <input id="angle" type="range" min="-60" max="60" step="1" value="0" disabled>
   </section>
-  <p role="status">Настройки сохраняются для всех сайтов.</p>
+  <footer>
+    <label for="animationMode">Анимация</label>
+    <div class="picker">
+      <select id="animationMode" title="Режим анимации для всех тем" disabled>
+        <option value="auto">Как в системе</option>
+        <option value="always">Всегда включена</option>
+        <option value="eco">Эко · до 30 FPS</option>
+      </select>
+    </div>
+  </footer>
+  <p role="status"></p>
 </body>
 </html>

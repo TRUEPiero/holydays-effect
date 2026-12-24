@@ -13,7 +13,7 @@
   "host_permissions": ["http://*/*", "https://*/*"],
   "background": { "service_worker": "worker.js" },
   "web_accessible_resources": [{
-    "resources": ["assets/corners.png", "assets/ice.png"],
+    "resources": ["assets/corners.png", "assets/ice.png", "assets/branches.png"],
     "matches": ["http://*/*", "https://*/*"]
   }],
   "content_scripts": [{

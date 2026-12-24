@@ -180,8 +180,21 @@ function createEffect(settings) {
 
   const drawParticle = theme === 'winter' ? drawSnowflake : drawFlyingParticle
 
+  const ecoInterval = 1000 / 30
+  let nextFrame = 0
+
+  function animate(now) {
+    frame = requestAnimationFrame(animate)
+    if (settings.animationMode === 'eco') {
+      if (now < nextFrame) return
+      // Сохраняем ритм при частоте экрана, не кратной 30 Гц.
+      nextFrame += (1 + Math.floor((now - nextFrame) / ecoInterval)) * ecoInterval
+    }
+    draw(now)
+  }
+
   function draw(now) {
-    const dt = Math.min((now - last) / 1000, .05) * settings.speed
+    const dt = Math.max(0, Math.min((now - last) / 1000, .05)) * settings.speed
     last = now
     time += dt
     ctx.setTransform(scale, 0, 0, scale, 0, 0)
@@ -190,12 +203,11 @@ function createEffect(settings) {
     const wind = 8 * Math.sin(time * .37) + 4 * Math.sin(time * .83)
     for (const particle of particles) {
       particle.phase += dt * particle.frequency
-      if (seasonal) drawSeasonal(ctx, theme, sprites, particle, dt, wind, width, height)
+      if (seasonal) drawSeasonal(ctx, settings, sprites, particle, dt, wind, width, height)
       else drawParticle(particle, dt, wind)
     }
     if (snowbank && particles.length) snowbank.draw(ctx)
     if (theme === 'halloween' && settings.corners) drawSpider(ctx, time, width, height)
-    if (!motion.matches && particles.length) frame = requestAnimationFrame(draw)
   }
 
   function refresh() {
@@ -223,6 +235,11 @@ function createEffect(settings) {
     particles.length = count
     last = performance.now()
     draw(last)
+    const paused = settings.animationMode === 'auto' && motion.matches
+    if (!paused && particles.length) {
+      nextFrame = last + ecoInterval
+      frame = requestAnimationFrame(animate)
+    }
   }
 
   function update(next) {
@@ -231,7 +248,9 @@ function createEffect(settings) {
       snowbank = next.accumulate ? createSnowbank() : null
       snowbank?.resize(width, height)
     }
-    const redraw = resetSnow || settings.amount !== next.amount || settings.corners !== next.corners
+    const rainTurned = theme === 'rain' && settings.angle !== next.angle
+    const redraw = resetSnow || (rainTurned && settings.animationMode === 'auto' && motion.matches) || settings.amount !== next.amount ||
+      settings.corners !== next.corners || settings.animationMode !== next.animationMode
     settings = next
     corners.hidden = !settings.corners
     slope = Math.tan(settings.angle * Math.PI / 180)

@@ -6,7 +6,8 @@
   let revision = 0
   let retries = 0
   let timer
-  let storage
+  const runtime = globalThis.chrome?.runtime
+  if (!runtime?.id || !runtime.onMessage) return
 
   function retry(error) {
     clearTimeout(timer)
@@ -16,25 +17,24 @@
     }
     effect?.destroy()
     effect = null
-    console.debug('Праздничные эффекты: хранилище недоступно', error)
+    console.debug('Праздничные эффекты: настройки недоступны', error)
   }
 
   async function sync() {
     const request = ++revision
-    let saved
+    clearTimeout(timer)
     try {
-      const local = globalThis.chrome?.storage?.local
-      if (!local) return retry('chrome.storage.local')
-      if (!storage) {
-        local.onChanged.addListener(sync)
-        storage = local
-      }
-      saved = await storage.get()
+      const saved = await runtime.sendMessage({ type: 'getSettings' })
+      if (request !== revision) return
+      if (!saved) return retry('Нет ответа')
+      applySettings(saved)
     } catch (error) {
       if (request === revision) retry(error)
-      return
     }
-    if (request !== revision) return
+  }
+
+  function applySettings(saved) {
+    revision++
     clearTimeout(timer)
     retries = 0
 
@@ -49,6 +49,9 @@
     else effect = createEffect(settings)
   }
 
+  runtime.onMessage.addListener(message => {
+    if (message?.type === 'settingsChanged') applySettings(message.saved)
+  })
   globalThis[key] = true
   addEventListener('pageshow', event => {
     if (event.persisted) sync()
